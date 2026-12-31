@@ -9,9 +9,7 @@ function box(type, body = Buffer.alloc(0)) {
   const header = Buffer.alloc(8); header.writeUInt32BE(body.length + 8); header.write(type, 4);
   return Buffer.concat([header, body]);
 }
-const sample = Buffer.alloc(78); sample.writeUInt16BE(400, 24); sample.writeUInt16BE(700, 26);
-const descriptions = Buffer.alloc(8); descriptions.writeUInt32BE(1,4);
-const video = Buffer.concat([box('ftyp', Buffer.from('isom\0\0\0\0isom')), box('moov', box('trak', Buffer.concat([box('tkhd', Buffer.alloc(84)), box('mdia', Buffer.concat([box('mdhd', Buffer.alloc(24)), box('hdlr', Buffer.concat([Buffer.alloc(8), Buffer.from('vide'), Buffer.alloc(12)])), box('minf', box('stbl', box('stsd', Buffer.concat([descriptions,box('avc1',sample)]))))]))]))), box('mdat', Buffer.from('test-video-data'))]);
+const video = require('node:fs').readFileSync(path.join(__dirname,'fixtures/clip.mp4'));
 async function fixture(t, fetch, options = {}) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tikdesk-unit-'));
   const filePath = path.join(dir, 'film.mp4');

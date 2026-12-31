@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0 — 2026-12-30
+
+- Centrum twórcy z kalendarzem, materiałami, szablonami, przypomnieniami i skrótem do Studio.
+- Osobne profile, tryb kinowy i miniokno, kolekcje, notatki oraz ulubione.
+- Kafelki, podgląd wideo, szablony nazw, wykrywanie kopii i bezpieczny zapis przy kolizji.
+- Kolejka z priorytetami, ponawianiem i pauzą przy limitach, kontrola MP4 i pierwszej klatki.
+- Odzyskiwanie JSON, ochrona pracy w Studio, anulowanie transferów przy resecie, osobne zdarzenia postępu.
+- Electron 45.8.3, kontrola typów całego src, usunięcie wyjątku npm audit.
+
 ## 1.4.0 — 2026-11-17
 
 - Naprawiono anulowanie i limit czasu przygotowania filmu oraz ograniczono oczekiwanie przy zamykaniu aplikacji.

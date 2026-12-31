@@ -1,24 +1,42 @@
-# TikDesk
+# TikDesk 2.0.0 · Windows 10 i 11 x64
 
-Nieoficjalna aplikacja dla Windows 10/11 x64, otwierająca **stronę TikToka** w widoku telefonu lub w trybie WWW. Nie jest aplikacją Android/iOS i nie zapewnia wszystkich funkcji mobilnego TikToka.
+TikDesk otwiera TikToka w widoku telefonu lub WWW. Pozwala korzystać z osobnych profili, porządkować filmy i przygotowywać publikacje w lokalnym kalendarzu.
 
-Bieżąca wersja: **1.4.0**, instalator `TikDesk-Setup-1.4.0.exe`.
+**[Pobierz instalator Windows x64](https://github.com/zetmar-collab/TikDesk/releases/download/v2.0.0/TikDesk-Setup-2.0.0.exe)** · [Kod źródłowy ZIP](https://github.com/zetmar-collab/TikDesk/releases/download/v2.0.0/TikDesk-2.0.0-zrodla.zip) · [SHA-256](https://github.com/zetmar-collab/TikDesk/releases/download/v2.0.0/TikDesk-Setup-2.0.0.exe.sha256) · [Wydanie 2.0.0](https://github.com/zetmar-collab/TikDesk/releases/tag/v2.0.0)
 
-Bieżący audyt zależności ma tymczasowy, jawny wyjątek dotyczący niezałatanej biblioteki narzędzi budowania: [opis ekspozycji, ograniczenia i termin](docs/SECURITY-EXCEPTIONS.md). Wcześniejszy wynik 0 alertów nie opisuje aktualnej bazy advisory.
+TikDesk jest nieoficjalnym klientem strony TikToka. Dostępność funkcji zależy od konta i regionu. Planer przypomina o terminie, a publikację zatwierdzasz samodzielnie w TikTok Studio.
 
-[Pobierz instalator Windows 1.4.0](https://github.com/zetmar-collab/TikDesk/releases/download/v1.4.0/TikDesk-Setup-1.4.0.exe) · [Wszystkie wydania](https://github.com/zetmar-collab/TikDesk/releases)
+![Centrum twórcy z kalendarzem i przykładowym pomysłem na rolkę](docs/centrum-tworcy.png)
+
+## Co nowego w wersji 2.0
+
+- **Centrum twórcy** pozwala przypisać do wpisu lokalny film, opis, hashtagi, termin i status. Wybierz dzień kalendarza lub Wszystkie. Status Szablon zapisuje opis i tagi do ponownego użycia. Kliknij Kopiuj opis i otwórz Studio, aby samodzielnie przygotować publikację. Status Zaplanowane służy wyłącznie do organizacji pracy.
+- **Przypomnienia** dotyczą aktywnego profilu, działają w czasie lokalnym komputera i wymagają zgody Windows na powiadomienia. Zaległe terminy są sprawdzane po starcie. Aplikacja nie działa w tle po zamknięciu.
+- **Profile** otworzysz przyciskiem z nazwą konta pod przyciskami Kino i Miniokno. Przełączenie wymaga restartu. Główny profil zachowuje wcześniejszy katalog i sesję. Nowe profile mają niezależne sesje, ustawienia, kolejki i planery. Pliki na dysku są wspólne w ramach konta Windows.
+- **Kino i Miniokno** ukrywają paski aplikacji, pozostawiając odtwarzacz i mały pasek nawigacji. Wróć przyciskiem Powrót lub Esc.
+- **Kafelki** pokazują miniatury, czas trwania, rozmiar i dostępne informacje o autorze. Starsze wpisy są uzupełniane po wybraniu kafelków. Podgląd otwiera plik w osobnym oknie. Podczas pobierania sprawdzana jest pierwsza klatka. Kodek musi być obsługiwany przez używaną wersję Chromium.
+- **Nazwy plików** ustawisz w Ustawieniach. Przykładowy szablon to `{data} - {autor} - {tytul} - {id}`. Data jest dniem zapisu. Puste pole przywraca domyślną nazwę. Przy konflikcie nazw możesz wybrać kopię numerowaną.
+- **Kolejka** pozwala zmieniać kolejność, ponawiać pojedyncze lub wszystkie nieudane zadania. Błędy przejściowe mają do trzech prób łącznie. Po zakończeniu listy, błędzie zapisu lub zapełnieniu historii kolejka się wstrzymuje.
+- **Zakładki** obsługują kolekcje, ulubione, tagi, notatki i zapytania wyszukiwania. Eksport obejmuje również prywatne notatki. Sprawdź zawartość przed przekazaniem pliku innym.
+- **Odzyskiwanie** działa przez lokalne kopie poprzedniego zapisu JSON z rozszerzeniem `.bak`. Po wykryciu uszkodzenia aplikacja zachowuje wadliwy plik i próbuje przywrócić kopię. Jeśli zawiodą obie wersje, blokuje zapis biblioteki. Kopie zawierają dane lokalne i nie stanowią archiwum filmów. Reset sesji pozostawia biblioteki i ich kopie.
+
+[Kontrola zależności](docs/SECURITY-EXCEPTIONS.md)
 
 ## Instalacja i używanie
 
-Przycisk logowania jest w stałej nawigacji i pozostaje widoczny w małym oknie. [Audyt kodu](docs/AUDYT-2026-11-17.md) · [Wdrożenie zaleceń i zakres testów](docs/WDROZENIE-1.4.0.md).
+Przed aktualizacją zamknij TikDesk. Dotychczasowe dane pozostają w profilu głównym.
 
-1. Pobierz instalator z wydania powyżej, uruchom `TikDesk-Setup-1.4.0.exe` i wybierz katalog instalacji. Instalacja jest dla bieżącego użytkownika i nie wymaga administratora.
+1. Uruchom `TikDesk-Setup-2.0.0.exe` i wybierz katalog instalacji. Instalacja jest dla bieżącego użytkownika i nie wymaga administratora.
 2. Uruchom TikDesk ze skrótu na pulpicie lub menu Start.
 3. Kliknij **Zaloguj się**. Logowanie odbywa się na oficjalnej stronie `https://www.tiktok.com/login` wewnątrz aplikacji, w trybie WWW. Wybierz jedną z metod dostępnych na stronie, np. kod QR lub adres e-mail. TikDesk nie udostępnia własnego formularza hasła.
 4. Po zalogowaniu kliknij **Telefon**, aby wrócić do mobilnego rozmiaru i identyfikacji przeglądarki. Sesja pozostaje w tej samej partycji Chromium.
 5. **Prześlij film** otwiera stronę TikTok Studio w trybie WWW. Wybierasz plik i zatwierdzasz publikację na stronie TikToka.
 
-Instalator nie ma podpisu Authenticode. Windows może wyświetlić ostrzeżenie SmartScreen. Do wydania dołączono plik z sumą SHA-256 instalatora.
+Instalator nie ma podpisu Authenticode. Windows może wyświetlić ostrzeżenie SmartScreen. Porównaj wynik polecenia PowerShell z plikiem SHA-256 dołączonym do wydania.
+
+```powershell
+Get-FileHash .\TikDesk-Setup-2.0.0.exe -Algorithm SHA256
+```
 
 ### Funkcje i rzeczywiste ograniczenia
 
@@ -63,10 +81,11 @@ npm.cmd start
 npm.cmd test
 npm.cmd run lint
 npm.cmd run typecheck
+npm.cmd run audit:security
 npm.cmd run test:preferences
 npm.cmd run test:smoke
 npm.cmd run test:smoke -- --live
-npm.cmd run build
+npm.cmd run build -- --publish never
 npm.cmd run test:package
 ```
 
@@ -118,11 +137,14 @@ dist/              instalator i aplikacja (generowane)
 
 ### Dane i lokalne API
 
-Nie ma serwera, publicznego API ani własnej bazy kont. Cookies i dane strony obsługuje Chromium w `%APPDATA%/TikDesk/Partitions/tikdesk`. Nie logujemy haseł ani cookies konta. Profil zawiera wrażliwą sesję konta — dostęp do niego należy chronić jak do profilu przeglądarki. `preferences.json` ma schemat `{ "mode": "mobile" | "desktop", "theme": "dark" | "light" | "system", "muted": boolean, "window": { "width": number, "height": number, "maximized": boolean } }` i jest zapisywany atomowo. Wersja 1.2 odczytuje wcześniejszy plik ustawień, zachowuje widok i pobiera istniejący motyw z cookies TikToka. Przy zamykaniu kończy zapis ustawień i opróżnia bufor plików cookie. Usunięcie sesji usuwa konto lokalnie, ale zachowuje ustawienia aplikacji.
+Dane głównego profilu są w katalogu `%APPDATA%\TikDesk`. Rejestr profili znajduje się w `profiles.json`. Dodatkowe profile mają katalogi w `profiles` i osobne partycje Chromium. Chroń katalog aplikacji tak jak profil przeglądarki. Zawiera sesje, lokalne ścieżki, notatki oraz plany publikacji.
 
-Most `window.tikdesk` istnieje wyłącznie w lokalnym interfejsie. `command(name, value)` zwraca `{ok, error?}`; `onState(callback)` przekazuje aktualny tryb, URL, stan ładowania, błąd, historię i wyciszenie. Proces główny sprawdza nadawcę i główną ramkę lokalnego dokumentu. Zdalna strona nie ma mostu do systemu. Dowolne linki zewnętrzne wymagają potwierdzenia i muszą mieć schemat HTTPS. Nie wyłączamy weryfikacji TLS, webSecurity ani CSP TikToka.
+- `preferences.json` przechowuje ustawienia widoku, skróty, katalog i szablon nazwy pliku.
+- `downloads.json` i `queue.json` zawierają historię i kolejkę. Limit wynosi 100 wpisów historii i 50 zadań kolejki.
+- `bookmarks.json` zawiera do 100 zakładek. Import przyjmuje pliki JSON do 1 MB.
+- `plans.json` przechowuje wpisy kalendarza i szablony. Filmy pozostają w wybranym folderze.
 
-Wersja 1.3 rozszerza `preferences.json` o `downloadDirectory`, `startup` (`home`/`last`) i `lastUrl`. `downloads.json` przechowuje ścieżkę pliku, publiczny adres strony, ID filmu i wynik pobrania; nie zapisuje podpisanych adresów CDN ani cookies. `bookmarks.json` przechowuje ID, tytuł i adres strony. Dane pozostają lokalne, również po aktualizacji. Usuwanie zakładki usuwa tylko wpis; aplikacja nie usuwa pobranych filmów z dysku.
+Most `window.tikdesk` działa tylko w lokalnym interfejsie. Proces główny sprawdza nadawcę i ramkę dokumentu. Zdarzenia postępu pobierania są przesyłane oddzielnie od zmian w bibliotekach.
 
 ### Weryfikacja
 
@@ -130,13 +152,13 @@ Wersja 1.3 rozszerza `preferences.json` o `downloadDirectory`, `startup` (`home`
 
 Ręczny odbiór na koncie: logowanie i ponowny start, feed i odtwarzanie z dźwiękiem, komentarz/polubienie, powrót do trybu Telefon, wybór pliku bez publikacji, odmowa uprawnienia aparatu, wylogowanie przez usunięcie sesji. Te testy wymagają udziału właściciela konta. Aktualizacja Electron i testy z TikTokiem są potrzebne przed kolejnymi wydaniami.
 
-`npm.cmd run test:preferences` uruchamia aplikację cztery razy w tym samym odrębnym profilu testowym. Sprawdza ustawienia, folder, zakładkę, motyw ręczny oraz systemowy zmieniany tuż przed zamknięciem. Test integracyjny obejmuje także powrót z błędu przez historię, skróty lokalnego okna, ustawienia startu i ostrzeżenie przy zamknięciu. Integracja motywu korzysta z obecnych cookies `tiktok_webapp_theme` i `tiktok_webapp_theme_source`; po zmianach serwisu może wymagać dostosowania. [Pomoc TikToka: tryb ciemny](https://support.tiktok.com/pl/account-and-privacy/account-privacy-settings/dark-mode).
+`npm.cmd run test:preferences` uruchamia aplikację sześć razy w tym samym odrębnym profilu testowym. Sprawdza ustawienia, folder, zakładkę, motyw ręczny oraz systemowy zmieniany tuż przed zamknięciem. Test integracyjny obejmuje także powrót z błędu przez historię, skróty lokalnego okna, ustawienia startu i ostrzeżenie przy zamknięciu. Integracja motywu korzysta z obecnych cookies `tiktok_webapp_theme` i `tiktok_webapp_theme_source`; po zmianach serwisu może wymagać dostosowania. [Pomoc TikToka: tryb ciemny](https://support.tiktok.com/pl/account-and-privacy/account-privacy-settings/dark-mode).
 
 ### Pobieranie — szczegóły i test
 
-Rozpoznawanie filmu opiera się na widoczności odtwarzacza w oknie. Dla `blob:` odczytywane są dane wyłącznie komponentów React wybranego odtwarzacza; aktualizacja TikToka może wymagać dostosowania selektora. Transfer HTTPS Node.js przekazuje User-Agent, Referer i cookies wyłącznie docelowej domeny. Weryfikacja TLS pozostaje włączona. Wersja 1.4 uwzględnia pierwszą trasę proxy systemowego/PAC Chromium: DIRECT albo HTTP/HTTPS CONNECT. Nie omija błędu proxy cichym przejściem do DIRECT. SOCKS i logowanie do proxy pozostają nieobsługiwane. Test wyboru trasy nie zastępuje odbioru w sieci firmowej.
+Rozpoznawanie filmu opiera się na widoczności odtwarzacza w oknie. Dla `blob:` odczytywane są dane wyłącznie komponentów React wybranego odtwarzacza; aktualizacja TikToka może wymagać dostosowania selektora. Transfer HTTPS Node.js przekazuje User-Agent, Referer i cookies wyłącznie docelowej domeny. Weryfikacja TLS pozostaje włączona. TikDesk uwzględnia pierwszą trasę proxy systemowego/PAC Chromium: DIRECT albo HTTP/HTTPS CONNECT. Nie omija błędu proxy cichym przejściem do DIRECT. SOCKS i logowanie do proxy pozostają nieobsługiwane. Test wyboru trasy nie zastępuje odbioru w sieci firmowej.
 
-Każdy adres i przekierowanie musi pozostać HTTPS w obsługiwanych domenach CDN TikToka. Limity: 30 sekund na odpowiedź, 45 sekund bez danych, 30 minut całego transferu i 2 GB. Przed zapisem sprawdzane jest wolne miejsce. Własny katalog `.tikdesk-<ID>` obok celu jest powiązany z historią zapisaną przed transferem. Walidator wymaga poprawnej hierarchii `moov/trak/mdia`, nagłówków ścieżki, opisu próbek wideo i niepustego `mdat`. Nie dekoduje wszystkich klatek. Dopiero zaakceptowany plik zastępuje cel; błąd/anulowanie zachowuje wcześniejszy plik. Nie stosujemy zewnętrznych serwisów ani usuwania znaków wodnych.
+Każdy adres i przekierowanie musi pozostać HTTPS w obsługiwanych domenach CDN TikToka. Limity: 30 sekund na odpowiedź, 45 sekund bez danych, 30 minut całego transferu i 2 GB. Przed zapisem sprawdzane jest wolne miejsce. Własny katalog `.tikdesk-<ID>` obok celu jest powiązany z historią zapisaną przed transferem. Walidator wymaga poprawnej hierarchii `moov/trak/mdia`, nagłówków ścieżki, opisu próbek wideo i niepustego `mdat`. Nie dekoduje wszystkich klatek. Zapis wymaga wolnej nazwy docelowej. Nie stosujemy zewnętrznych serwisów ani usuwania znaków wodnych.
 
 `npm.cmd run test:smoke -- --live --download-live` dodatkowo pobiera aktualny film z TikToka do `artifacts/download-mobile.mp4` i sprawdza rozmiar oraz nagłówek MP4. Flaga `--desktop-live` wybiera widok WWW i plik `artifacts/download-desktop.mp4`. Te opcje działają w osobnym profilu testowym. Przypadki jednostkowe obejmują wybór aktywnego filmu, odtwarzacz poza ekranem, dopasowanie metadanych, gałąź React po przewinięciu oraz złośliwe domeny i nazwy plików.
 
@@ -150,23 +172,4 @@ Dokumentacja techniczna: [WebContentsView](https://www.electronjs.org/docs/lates
 
 TikDesk nie jest powiązany z TikTok ani ByteDance. Kod projektu objęty MIT; serwis, filmy i znaki TikToka nie są objęte tą licencją.
 
-## Funkcje wersji 1.4
-
-- **Biblioteki:** szukanie po nazwie/tytule/adresie, sortowanie, filtry statusów i brakujących plików. Sprawdź pliki odświeża stan po przeniesieniu pliku poza aplikacją. Usuń wpis i Wyczyść historię wymagają potwierdzenia; gotowe filmy pozostają na dysku. Historia ma do 100 pozycji; po zapełnieniu trzeba ją uporządkować.
-- **Odzyskiwanie:** po awarii nowe aktywne zadanie staje się przerwane. Można je ponowić lub potwierdzić usunięcie wyłącznie jego częściowego pliku. Program nie usuwa rekurencyjnie folderów. Starsze pliki tymczasowe bez zapisanego powiązania wymagają ręcznej identyfikacji.
-- **Kolejka:** w Pobranych filmach wybierz Dodaj oglądany film, wskaż cel i naciśnij Start. Kolejka otwiera strony materiałów i odświeża źródła po ID, więc zmienia oglądaną stronę. Pauza zatrzymuje kolejne zadania; aktywne można anulować osobno. Maksymalnie 50 wpisów, po restarcie oczekuje na Start. Cel istniejący w momencie wykonania wymaga potwierdzenia zastąpienia. Ponawiany jest cały film, bez wznawiania od ostatniego bajtu.
-- **Zakładki filmu:** Zapisz oglądany film zapamiętuje kanoniczny link do materiału także na feedzie. Dodaj obecną stronę nadal zapisuje profil/stronę.
-- **Import/eksport:** JSON `tikdesk-bookmarks`, wersja 1, do 1 MB i 100 pozycji. Import sprawdza całość, odrzuca adresy spoza TikToka i strony logowania, usuwa parametry URL oraz pokazuje liczbę nowych pozycji i duplikatów. Eksport zawiera tylko tytuły i publiczne adresy, bez sesji konta.
-- **Diagnostyka:** podgląd i kopiowanie wersji, liczników i do 30 zdarzeń z etapem/kodem. Bez treści wyjątków, cookies, adresów filmów i prywatnych ścieżek. Raport nie jest wysyłany automatycznie.
-- **Prywatność:** osobne zgody na aparat/mikrofon, lista i cofanie zgód bieżącej sesji. Cofnięcie odświeża stronę i zatrzymuje urządzenia. Pomiar i czyszczenie cache zachowują logowanie. Reset sesji wstrzymuje kolejkę i anuluje aktywne pobieranie.
-- **Skróty:** edycja w Ustawieniach; np. Ctrl+Shift+R, kilka pozycji po przecinku, puste pole wyłącza polecenie. Konflikty i zarezerwowane skróty edycji są odrzucane. Można przywrócić domyślne.
-
-Nowe pole `shortcuts` w `preferences.json` i osobny `queue.json` nie wymagają migracji bazy danych. Dotychczasowe ustawienia i biblioteki są zachowane; nowe pola otrzymują wartości domyślne. Zgody i diagnostyka pozostają tylko w pamięci.
-
-Pełny harness testów Electron przeniesiono do `scripts/smoke.cjs`, poza paczkę produkcyjną. `--queue-live` razem z `--live --download-live` sprawdza rzeczywiste zadanie kolejki. Smoke mierzy także chwilową próbkę CPU/RAM; nie jest to benchmark ani gwarancja na innym komputerze.
-
-Lint obejmuje źródła, skrypty JS i testy. Typecheck jest stopniowy: obecnie kontrakty `async.cjs` i `diagnostics.cjs` przez JSDoc/checkJs, nie całe źródła. Override minimatch obejmuje wyłącznie podatne wersje 7–11.0.0; stare wersje główne z innym API nie są zamieniane.
-
-Testy obejmują również wymuszoną awarię osobnego procesu, odzyskiwanie częściowego pliku, limity, import, diagnostykę, zgody, skróty, proxy i kolejkę. `test:package` uruchamia zbudowane EXE w odrębnym profilu i sprawdza start UI, IPC oraz izolację. Nie wykonuje pełnego harnessu deweloperskiego. CI rozszerzono o budowanie NSIS, instalację/deinstalację na jednorazowym runnerze i raporty. Tryb instalacyjny skryptu odmawia pracy na zwykłym komputerze; lokalne przygotowanie workflow nie oznacza jego wykonania na GitHubie.
-
-Ręczny odbiór z kontem, prawdziwymi urządzeniami, siecią firmową i aktualizacją z poprzedniego instalatora pozostaje potrzebny. Sam udany test feedu nie potwierdza wszystkich tych scenariuszy. Publikacja nowego kodu i instalatora jest osobną operacją.
+[Historia zmian](CHANGELOG.md) · [Licencja MIT](LICENSE)

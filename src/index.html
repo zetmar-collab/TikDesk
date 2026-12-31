@@ -1,45 +1,397 @@
 <!doctype html>
 <html lang="pl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>TikDesk</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="panels.css">
-  <script src="renderer.js" defer></script>
-</head>
-<body>
-  <aside class="sidebar">
-    <a class="brand" href="#" aria-label="TikDesk — strona główna" data-route="home"><span class="logo">t<span>•</span></span><span>TikDesk<small>TWÓJ FEED. TWOJE MIEJSCE.</small></span></a>
-    <div class="section-label">ODKRYWAJ</div>
-    <nav aria-label="TikTok">
-      <button class="nav active" data-route="home"><span class="nav-icon">⌂</span>Dla Ciebie<span class="accent-dot"></span></button>
-      <button class="nav" data-route="live"><span class="nav-icon">◉</span>LIVE<span class="live-badge">LIVE</span></button>
-      <button class="nav" data-route="upload"><span class="nav-icon">⊕</span>Prześlij film<span class="arrow">↗</span></button>
-      <button class="nav" data-route="login"><span class="nav-icon">◎</span>Zaloguj się</button>
-    </nav>
-    <div class="library-actions"><button class="utility" id="downloads-open">↓ <span>Pobrane filmy</span></button><button class="utility" id="bookmarks-open">☆ <span>Zakładki</span></button><button class="utility" id="settings-open">⚙ <span>Ustawienia</span></button></div>
-    <div class="account-card"><div class="account-icon">◎</div><h2>Twój TikTok,<br>na większym ekranie.</h2><p>Zaloguj się na stronie TikToka, aby korzystać ze swojego konta.</p><button class="primary" data-route="login">Zaloguj się <span>↗</span></button><small>Logowanie bezpośrednio na tiktok.com</small></div>
-    <div class="sidebar-bottom"><p id="download-status" role="status" hidden></p><button class="utility" id="help-open">ⓘ <span>O aplikacji i skróty</span></button><button class="utility" id="reset">↺ <span>Usuń lokalną sesję</span></button><div class="version"><span class="status-dot"></span> TikDesk <span id="sidebar-version">1.4.0</span></div></div>
-  </aside>
-  <main>
-    <header><div><div class="eyebrow">TIKTOK NA TWOIM KOMPUTERZE</div><h1>Mały ekran. Wielkie odkrycia<span>.</span></h1></div><div class="header-actions"><button id="download" class="primary" title="Pobierz aktualnie oglądany film na dysk">↓ Pobierz</button><button id="cancel-download" title="Anuluj pobieranie" hidden>× Anuluj</button><div class="mode-switch" role="group" aria-label="Tryb wyświetlania"><button id="mode-mobile" class="selected" aria-pressed="true">▯ Telefon</button><button id="mode-desktop" aria-pressed="false">▰ WWW</button></div></div></header>
-    <nav class="page-navigation" aria-label="Nawigacja strony"><button id="back" title="Wstecz (Alt+←)" disabled>← Wstecz</button><button id="forward" title="Dalej (Alt+→)" disabled>Dalej →</button><button id="home" data-route="home" title="Ekran główny (Alt+Home)">⌂ Ekran główny</button><button id="reload" title="Odśwież (F5)">↻ Odśwież</button><label class="theme-control" for="theme">Motyw <select id="theme"><option value="dark">Ciemny</option><option value="light">Jasny</option><option value="system">Systemowy</option></select></label></nav>
-    <section class="stage" aria-label="Osadzona strona TikToka">
-      <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-      <div class="side-caption"><span class="vertical-rule"></span><span>SCROLLUJ.<br>ODKRYWAJ.<br>POWTARZAJ.</span></div>
-      <div id="error" class="error-panel" hidden><div class="error-icon">↯</div><h2>Chwila przerwy</h2><p id="error-text"></p><button id="retry" class="primary">Spróbuj ponownie</button><button id="error-browser" class="text-button">Otwórz w przeglądarce ↗</button></div>
-      <div class="stage-hint"><span>↕</span> Przewijaj kółkiem myszy lub touchpadem</div>
-    </section>
-    <footer><button id="address" class="address" title="Otwórz link TikToka"><span class="status-dot" id="connection-dot"></span><span id="status">Łączenie z TikTokiem…</span></button><div class="tools"><button id="copy" title="Skopiuj link" aria-label="Skopiuj link">⧉</button><button id="mute" title="Wycisz" aria-label="Wycisz" aria-pressed="false">♪</button><button id="fullscreen" title="Pełny ekran (F11)" aria-label="Pełny ekran">⛶</button><button id="browser" title="Otwórz w przeglądarce" aria-label="Otwórz w przeglądarce">↗</button></div></footer>
-  </main>
-  <div id="toast" role="status" hidden></div>
-  <dialog id="help-dialog"><button class="close" data-close="help-dialog" aria-label="Zamknij">×</button><div class="eyebrow">POZNAJ TIKDESK</div><h2>Wygoda desktopu.<br>Strona TikToka.</h2><p>TikDesk jest nieoficjalną przeglądarką serwisu TikTok. Tryb Telefon ustawia mobilny rozmiar ekranu i identyfikację przeglądarki. O wyglądzie i dostępnych funkcjach decyduje TikTok.</p><div class="info-box">To nie jest aplikacja Android/iOS. Edytor mobilny, efekty AR, duety, nagrywanie i część funkcji LIVE mogą być niedostępne. Strona może proponować instalację aplikacji mobilnej.</div><p><strong>Logowanie:</strong> przycisk logowania otwiera oficjalną stronę w trybie WWW. Po zalogowaniu możesz wrócić do trybu Telefon. Cookies pozostają lokalnie, dopóki nie usuniesz sesji. Logowanie Google/Apple/Facebook może być odrzucone przez dostawcę w osadzonej przeglądarce — wtedy wybierz inną metodę oferowaną przez TikToka, np. kod QR.</p><p><strong>Przesyłanie:</strong> otwiera TikTok Studio w trybie WWW. Publikację zatwierdzasz samodzielnie na stronie TikToka.</p><p><strong>Pobieranie:</strong> kliknij „Pobierz” w prawym górnym rogu i wybierz miejsce zapisu MP4. Pobierany jest film widoczny w chwili kliknięcia. Przycisk pokazuje postęp; obok możesz anulować pobieranie. Niektóre filmy, transmisje LIVE i posty ze zdjęciami mogą nie udostępniać pliku do zapisu.</p><p><strong>Nawigacja i ustawienia:</strong> nad filmem znajdziesz przyciski Wstecz, Dalej, Ekran główny i Odśwież. Z listy Motyw wybierz Ciemny, Jasny lub Systemowy. Aplikacja automatycznie zapisuje motyw, widok Telefon/WWW, wyciszenie i rozmiar okna. Zmiana motywu odświeża stronę.</p><div class="shortcuts"><span>Odśwież stronę</span><kbd>F5 / Ctrl R</kbd><span>Pełny ekran</span><kbd>F11</kbd><span>Wstecz / Dalej</span><kbd>Alt ← / Alt →</kbd><span>Ekran główny</span><kbd>Alt Home</kbd></div><p class="fine-print">TikDesk nie jest powiązany z TikTok ani ByteDance. TikTok i jego znaki należą do ich właścicieli. Dostępność zależy od konta, regionu i zmian w serwisie.</p></dialog>
-  <dialog id="link-dialog"><button class="close" data-close="link-dialog" aria-label="Zamknij">×</button><h2>Otwórz link TikToka</h2><p>Wklej link do filmu, profilu lub strony w domenie tiktok.com.</p><form id="link-form"><label for="link-input">Adres HTTPS</label><input id="link-input" type="url" required placeholder="https://www.tiktok.com/@profil/video/…" autocomplete="off"><p id="link-error" role="alert"></p><button class="primary" type="submit">Otwórz w TikDesk ↗</button></form></dialog>
-  <dialog id="downloads-dialog"><button class="close" data-close="downloads-dialog" aria-label="Zamknij">×</button><div class="eyebrow">TWOJA BIBLIOTEKA</div><h2>Pobrane filmy</h2><p>Gotowe pliki możesz otworzyć lub pokazać w folderze. Nieudane pobranie można ponowić po ponownym otwarciu tego samego filmu.</p><div class="library-toolbar"><input id="downloads-search" type="search" aria-label="Szukaj w pobraniach" placeholder="Szukaj po nazwie lub adresie…"><select id="downloads-filter" aria-label="Status pobrania"><option value="all">Wszystkie statusy</option><option value="completed">Zapisane</option><option value="failed">Nieudane</option><option value="interrupted">Przerwane</option><option value="missing">Brak pliku</option></select><select id="downloads-sort" aria-label="Kolejność pobrań"><option value="newest">Najnowsze</option><option value="oldest">Najstarsze</option><option value="name">Nazwa A–Z</option></select></div><div class="button-row"><button id="downloads-refresh" class="secondary">Sprawdź pliki</button><button id="downloads-clear" class="secondary">Wyczyść historię…</button></div><div id="downloads-list" class="record-list"></div><hr><h3>Kolejka pobrań</h3><p>Kolejka otwiera strony dodanych filmów. Po restarcie czeka na przycisk Start. Pauza zatrzymuje rozpoczynanie kolejnych zadań; aktywne zadanie możesz anulować osobno.</p><div class="button-row"><button id="queue-add" class="secondary">+ Dodaj oglądany film</button><button id="queue-start" class="primary">Start</button><button id="queue-pause" class="secondary">Pauza</button></div><p id="queue-status" role="status"></p><div id="queue-list" class="record-list"></div></dialog>
-  <dialog id="bookmarks-dialog"><button class="close" data-close="bookmarks-dialog" aria-label="Zamknij">×</button><div class="eyebrow">SZYBKI POWRÓT</div><h2>Zakładki</h2><p>Zapisuj ulubione profile i strony TikToka lokalnie w aplikacji.</p><button id="bookmark-add" class="primary">☆ Dodaj obecną stronę</button><div class="button-row"><button id="bookmark-video" class="secondary">☆ Zapisz oglądany film</button><button id="bookmark-import" class="secondary">Importuj…</button><button id="bookmark-export" class="secondary">Eksportuj…</button></div><div class="library-toolbar"><input id="bookmarks-search" type="search" aria-label="Szukaj zakładki" placeholder="Szukaj tytułu, autora lub adresu…"><select id="bookmarks-sort" aria-label="Kolejność zakładek"><option value="newest">Najnowsze</option><option value="name">Tytuł A–Z</option></select></div><div id="bookmarks-list" class="record-list"></div></dialog>
-  <dialog id="settings-dialog"><button class="close" data-close="settings-dialog" aria-label="Zamknij">×</button><div class="eyebrow">PO TWOJEMU</div><h2>Ustawienia</h2><label for="startup">Po uruchomieniu</label><select id="startup"><option value="home">Ekran główny</option><option value="last">Ostatnio otwarta strona</option></select><p class="setting-note">Widok Telefon/WWW, motyw i wyciszenie są zapamiętywane automatycznie.</p><label>Folder pobierania</label><p id="download-directory" class="path-label"></p><button id="directory-choose" class="secondary">Wybierz folder…</button><button id="settings-save" class="primary">Zapisz ustawienia</button><hr><h3>Skróty klawiaturowe</h3><p>Wpisz np. Ctrl+Shift+R. Kilka skrótów rozdziel przecinkiem. Puste pole wyłącza polecenie.</p><div id="shortcuts-fields"></div><div class="button-row"><button id="shortcuts-save" class="primary">Zapisz skróty</button><button id="shortcuts-reset" class="secondary">Przywróć domyślne</button></div><hr><h3>Uprawnienia i prywatność</h3><p>Zgody dotyczą bieżącej sesji aplikacji. Cofnięcie zgody odświeża stronę i zatrzymuje używanie urządzenia.</p><div id="permissions-list" class="record-list"></div><p id="cache-size">Pamięć podręczna: sprawdź rozmiar poniżej.</p><div class="button-row"><button id="privacy-refresh" class="secondary">Sprawdź rozmiar</button><button id="cache-clear" class="secondary">Wyczyść cache…</button></div><hr><h3>Pomoc techniczna</h3><p>Raport zawiera wersje i kody błędów. Nie zawiera cookies, linków filmów ani prywatnych ścieżek. Sam decydujesz, komu go przekażesz.</p><button id="diagnostics-open" class="secondary">Pokaż diagnostykę</button><hr><h3>Aktualizacje</h3><p>Wersja <span id="app-version"></span>. Nowy instalator pobierzesz z publicznych wydań projektu.</p><button id="updates-check" class="secondary">Sprawdź aktualizacje</button><p id="update-message" role="status"></p><button id="open-releases" class="text-button" hidden>Otwórz wydania GitHub ↗</button></dialog>
-<dialog id="diagnostics-dialog"><button class="close" data-close="diagnostics-dialog" aria-label="Zamknij">×</button><h2>Diagnostyka</h2><p>Przed przekazaniem raportu możesz sprawdzić jego treść.</p><textarea id="diagnostics-report" readonly aria-label="Raport diagnostyczny" rows="15"></textarea><button id="diagnostics-copy" class="primary">Skopiuj raport</button></dialog>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>TikDesk</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="panels.css" />
+    <script src="renderer.js" defer></script>
+    <script src="workspace.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TikDesk — strona główna" data-route="home"
+        ><span class="logo">t<span>•</span></span
+        ><span>TikDesk<small>TWÓJ FEED. TWOJE MIEJSCE.</small></span></a
+      >
+      <div class="section-label">ODKRYWAJ</div>
+      <nav aria-label="TikTok">
+        <button class="nav active" data-route="home">
+          <span class="nav-icon">⌂</span>Dla Ciebie<span class="accent-dot"></span>
+        </button>
+        <button class="nav" data-route="live">
+          <span class="nav-icon">◉</span>LIVE<span class="live-badge">LIVE</span>
+        </button>
+        <button class="nav" data-route="upload">
+          <span class="nav-icon">⊕</span>Prześlij film<span class="arrow">↗</span>
+        </button>
+        <button class="nav" data-route="login"><span class="nav-icon">◎</span>Zaloguj się</button>
+      </nav>
+      <div class="library-actions">
+        <button class="utility" id="creator-open">✦ <span>Centrum twórcy</span></button
+        ><button class="utility" id="downloads-open">↓ <span>Pobrane filmy</span></button
+        ><button class="utility" id="bookmarks-open">☆ <span>Zakładki</span></button
+        ><button class="utility" id="settings-open">⚙ <span>Ustawienia</span></button>
+      </div>
+      <div class="button-row compact">
+        <button class="secondary" id="cinema">Kino</button
+        ><button class="secondary" id="mini">Miniokno</button>
+      </div>
+      <button class="utility" id="profile-open">◎ <span id="current-profile">Profil</span></button>
+      <div class="account-card">
+        <div class="account-icon">◎</div>
+        <h2>Twój TikTok,<br />na większym ekranie.</h2>
+        <p>Zaloguj się na stronie TikToka, aby korzystać ze swojego konta.</p>
+        <button class="primary" data-route="login">Zaloguj się <span>↗</span></button
+        ><small>Logowanie bezpośrednio na tiktok.com</small>
+      </div>
+      <div class="sidebar-bottom">
+        <p id="download-status" role="status" hidden></p>
+        <button class="utility" id="help-open">ⓘ <span>O aplikacji i skróty</span></button
+        ><button class="utility" id="reset">↺ <span>Usuń lokalną sesję</span></button>
+        <div class="version">
+          <span class="status-dot"></span> TikDesk <span id="sidebar-version">2.0.0</span>
+        </div>
+      </div>
+    </aside>
+    <div id="focus-bar" hidden>
+      <button id="leave-focus">← Powrót</button><button id="focus-mute">Dźwięk</button
+      ><button id="focus-mode">Kino / Mini</button>
+    </div>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">TIKTOK NA TWOIM KOMPUTERZE</div>
+          <h1>Mały ekran. Wielkie odkrycia<span>.</span></h1>
+        </div>
+        <div class="header-actions">
+          <button id="download" class="primary" title="Pobierz aktualnie oglądany film na dysk">
+            ↓ Pobierz</button
+          ><button id="cancel-download" title="Anuluj pobieranie" hidden>× Anuluj</button>
+          <div class="mode-switch" role="group" aria-label="Tryb wyświetlania">
+            <button id="mode-mobile" class="selected" aria-pressed="true">▯ Telefon</button
+            ><button id="mode-desktop" aria-pressed="false">▰ WWW</button>
+          </div>
+        </div>
+      </header>
+      <nav class="page-navigation" aria-label="Nawigacja strony">
+        <button id="back" title="Wstecz (Alt+←)" disabled>← Wstecz</button
+        ><button id="forward" title="Dalej (Alt+→)" disabled>Dalej →</button
+        ><button id="home" data-route="home" title="Ekran główny (Alt+Home)">⌂ Ekran główny</button
+        ><button id="reload" title="Odśwież (F5)">↻ Odśwież</button
+        ><label class="theme-control" for="theme"
+          >Motyw
+          <select id="theme">
+            <option value="dark">Ciemny</option>
+            <option value="light">Jasny</option>
+            <option value="system">Systemowy</option>
+          </select></label
+        >
+      </nav>
+      <section class="stage" aria-label="Osadzona strona TikToka">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="side-caption">
+          <span class="vertical-rule"></span><span>SCROLLUJ.<br />ODKRYWAJ.<br />POWTARZAJ.</span>
+        </div>
+        <div id="error" class="error-panel" hidden>
+          <div class="error-icon">↯</div>
+          <h2>Chwila przerwy</h2>
+          <p id="error-text"></p>
+          <button id="retry" class="primary">Spróbuj ponownie</button
+          ><button id="error-browser" class="text-button">Otwórz w przeglądarce ↗</button>
+        </div>
+        <div class="stage-hint"><span>↕</span> Przewijaj kółkiem myszy lub touchpadem</div>
+      </section>
+      <footer>
+        <button id="address" class="address" title="Otwórz link TikToka">
+          <span class="status-dot" id="connection-dot"></span><span id="status">Łączenie z TikTokiem…</span>
+        </button>
+        <div class="tools">
+          <button id="copy" title="Skopiuj link" aria-label="Skopiuj link">⧉</button
+          ><button id="mute" title="Wycisz" aria-label="Wycisz" aria-pressed="false">♪</button
+          ><button id="fullscreen" title="Pełny ekran (F11)" aria-label="Pełny ekran">⛶</button
+          ><button id="browser" title="Otwórz w przeglądarce" aria-label="Otwórz w przeglądarce">↗</button>
+        </div>
+      </footer>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="help-dialog">
+      <button class="close" data-close="help-dialog" aria-label="Zamknij">×</button>
+      <div class="eyebrow">POZNAJ TIKDESK</div>
+      <h2>Wygoda desktopu.<br />Strona TikToka.</h2>
+      <p>
+        TikDesk jest nieoficjalną przeglądarką serwisu TikTok. Tryb Telefon ustawia mobilny rozmiar ekranu i
+        identyfikację przeglądarki. O wyglądzie i dostępnych funkcjach decyduje TikTok.
+      </p>
+      <div class="info-box">
+        To nie jest aplikacja Android/iOS. Edytor mobilny, efekty AR, duety, nagrywanie i część funkcji LIVE
+        mogą być niedostępne. Strona może proponować instalację aplikacji mobilnej.
+      </div>
+      <p>
+        <strong>Logowanie:</strong> przycisk logowania otwiera oficjalną stronę w trybie WWW. Po zalogowaniu
+        możesz wrócić do trybu Telefon. Cookies pozostają lokalnie, dopóki nie usuniesz sesji. Logowanie
+        Google/Apple/Facebook może być odrzucone przez dostawcę w osadzonej przeglądarce — wtedy wybierz inną
+        metodę oferowaną przez TikToka, np. kod QR.
+      </p>
+      <p>
+        <strong>Przesyłanie:</strong> otwiera TikTok Studio w trybie WWW. Publikację zatwierdzasz samodzielnie
+        na stronie TikToka.
+      </p>
+      <p>
+        <strong>Pobieranie:</strong> kliknij „Pobierz” w prawym górnym rogu i wybierz miejsce zapisu MP4.
+        Pobierany jest film widoczny w chwili kliknięcia. Przycisk pokazuje postęp; obok możesz anulować
+        pobieranie. Niektóre filmy, transmisje LIVE i posty ze zdjęciami mogą nie udostępniać pliku do zapisu.
+      </p>
+      <p>
+        <strong>Nawigacja i ustawienia:</strong> nad filmem znajdziesz przyciski Wstecz, Dalej, Ekran główny i
+        Odśwież. Z listy Motyw wybierz Ciemny, Jasny lub Systemowy. Aplikacja automatycznie zapisuje motyw,
+        widok Telefon/WWW, wyciszenie i rozmiar okna. Zmiana motywu odświeża stronę.
+      </p>
+      <div class="shortcuts">
+        <span>Odśwież stronę</span><kbd>F5 / Ctrl R</kbd><span>Pełny ekran</span><kbd>F11</kbd
+        ><span>Wstecz / Dalej</span><kbd>Alt ← / Alt →</kbd><span>Ekran główny</span><kbd>Alt Home</kbd>
+      </div>
+      <p class="fine-print">
+        TikDesk nie jest powiązany z TikTok ani ByteDance. TikTok i jego znaki należą do ich właścicieli.
+        Dostępność zależy od konta, regionu i zmian w serwisie.
+      </p>
+    </dialog>
+    <dialog id="link-dialog">
+      <button class="close" data-close="link-dialog" aria-label="Zamknij">×</button>
+      <h2>Otwórz link TikToka</h2>
+      <p>Wklej link do filmu, profilu lub strony w domenie tiktok.com.</p>
+      <form id="link-form">
+        <label for="link-input">Adres HTTPS</label
+        ><input
+          id="link-input"
+          type="url"
+          required
+          placeholder="https://www.tiktok.com/@profil/video/…"
+          autocomplete="off"
+        />
+        <p id="link-error" role="alert"></p>
+        <button class="primary" type="submit">Otwórz w TikDesk ↗</button>
+      </form>
+    </dialog>
+    <dialog id="downloads-dialog">
+      <button class="close" data-close="downloads-dialog" aria-label="Zamknij">×</button>
+      <div class="eyebrow">TWOJA BIBLIOTEKA</div>
+      <h2>Pobrane filmy</h2>
+      <p>
+        Gotowe pliki możesz otworzyć lub pokazać w folderze. Nieudane pobranie można ponowić po ponownym
+        otwarciu tego samego filmu.
+      </p>
+      <div class="library-toolbar">
+        <input
+          id="downloads-search"
+          type="search"
+          aria-label="Szukaj w pobraniach"
+          placeholder="Szukaj po nazwie lub adresie…"
+        /><select id="downloads-filter" aria-label="Status pobrania">
+          <option value="all">Wszystkie statusy</option>
+          <option value="completed">Zapisane</option>
+          <option value="failed">Nieudane</option>
+          <option value="interrupted">Przerwane</option>
+          <option value="missing">Brak pliku</option></select
+        ><select id="downloads-sort" aria-label="Kolejność pobrań">
+          <option value="newest">Najnowsze</option>
+          <option value="oldest">Najstarsze</option>
+          <option value="name">Nazwa A–Z</option>
+        </select>
+      </div>
+      <div class="button-row">
+        <button id="tiles" class="secondary">Kafelki</button
+        ><button id="downloads-refresh" class="secondary">Sprawdź pliki</button
+        ><button id="downloads-clear" class="secondary">Wyczyść historię…</button>
+      </div>
+      <div id="downloads-list" class="record-list"></div>
+      <hr />
+      <h3>Kolejka pobrań</h3>
+      <p>
+        Kolejka otwiera strony dodanych filmów. Po restarcie czeka na przycisk Start. Pauza zatrzymuje
+        rozpoczynanie kolejnych zadań; aktywne zadanie możesz anulować osobno.
+      </p>
+      <div class="button-row">
+        <button id="queue-add" class="secondary">+ Dodaj oglądany film</button
+        ><button id="queue-start" class="primary">Start</button
+        ><button id="queue-again" class="secondary">Ponów wszystkie nieudane</button
+        ><button id="queue-pause" class="secondary">Pauza</button>
+      </div>
+      <p id="queue-status" role="status"></p>
+      <div id="queue-list" class="record-list"></div>
+    </dialog>
+    <dialog id="bookmarks-dialog">
+      <button class="close" data-close="bookmarks-dialog" aria-label="Zamknij">×</button>
+      <div class="eyebrow">SZYBKI POWRÓT</div>
+      <h2>Zakładki</h2>
+      <p>Zapisuj ulubione profile i strony TikToka lokalnie w aplikacji.</p>
+      <button id="bookmark-add" class="primary">☆ Dodaj obecną stronę</button>
+      <div class="button-row">
+        <button id="bookmark-video" class="secondary">☆ Zapisz oglądany film</button
+        ><button id="bookmark-import" class="secondary">Importuj…</button
+        ><button id="bookmark-export" class="secondary">Eksportuj…</button>
+      </div>
+      <div class="library-toolbar">
+        <input
+          id="bookmarks-search"
+          type="search"
+          aria-label="Szukaj zakładki"
+          placeholder="Szukaj tytułu, autora lub adresu…"
+        /><select id="collection" aria-label="Kolekcja">
+          <option value="">Wszystkie kolekcje</option></select
+        ><select id="bookmarks-sort" aria-label="Kolejność zakładek">
+          <option value="newest">Najnowsze</option>
+          <option value="name">Tytuł A–Z</option>
+        </select>
+      </div>
+      <div id="bookmarks-list" class="record-list"></div>
+    </dialog>
+    <dialog id="settings-dialog">
+      <button class="close" data-close="settings-dialog" aria-label="Zamknij">×</button>
+      <div class="eyebrow">PO TWOJEMU</div>
+      <h2>Ustawienia</h2>
+      <label for="startup">Po uruchomieniu</label
+      ><select id="startup">
+        <option value="home">Ekran główny</option>
+        <option value="last">Ostatnio otwarta strona</option>
+      </select>
+      <p class="setting-note">Widok Telefon/WWW, motyw i wyciszenie są zapamiętywane automatycznie.</p>
+      <label for="pattern">Szablon nazwy MP4</label
+      ><input id="pattern" maxlength="100" placeholder="TikTok-{id}" />
+      <p>Dostępne pola {autor}, {tytul}, {data}, {id}. Rozszerzenie dopisujemy automatycznie.</p>
+      <label>Folder pobierania</label>
+      <p id="download-directory" class="path-label"></p>
+      <button id="directory-choose" class="secondary">Wybierz folder…</button
+      ><button id="settings-save" class="primary">Zapisz ustawienia</button>
+      <hr />
+      <h3>Skróty klawiaturowe</h3>
+      <p>Wpisz np. Ctrl+Shift+R. Kilka skrótów rozdziel przecinkiem. Puste pole wyłącza polecenie.</p>
+      <div id="shortcuts-fields"></div>
+      <div class="button-row">
+        <button id="shortcuts-save" class="primary">Zapisz skróty</button
+        ><button id="shortcuts-reset" class="secondary">Przywróć domyślne</button>
+      </div>
+      <hr />
+      <h3>Uprawnienia i prywatność</h3>
+      <p>
+        Zgody dotyczą bieżącej sesji aplikacji. Cofnięcie zgody odświeża stronę i zatrzymuje używanie
+        urządzenia.
+      </p>
+      <div id="permissions-list" class="record-list"></div>
+      <p id="cache-size">Pamięć podręczna: sprawdź rozmiar poniżej.</p>
+      <div class="button-row">
+        <button id="privacy-refresh" class="secondary">Sprawdź rozmiar</button
+        ><button id="cache-clear" class="secondary">Wyczyść cache…</button>
+      </div>
+      <hr />
+      <h3>Pomoc techniczna</h3>
+      <p>
+        Raport zawiera wersje i kody błędów. Nie zawiera cookies, linków filmów ani prywatnych ścieżek. Sam
+        decydujesz, komu go przekażesz.
+      </p>
+      <button id="diagnostics-open" class="secondary">Pokaż diagnostykę</button>
+      <hr />
+      <h3>Aktualizacje</h3>
+      <p>Wersja <span id="app-version"></span>. Nowy instalator pobierzesz z publicznych wydań projektu.</p>
+      <button id="updates-check" class="secondary">Sprawdź aktualizacje</button>
+      <p id="update-message" role="status"></p>
+      <button id="open-releases" class="text-button" hidden>Otwórz wydania GitHub ↗</button>
+    </dialog>
+    <dialog id="diagnostics-dialog">
+      <button class="close" data-close="diagnostics-dialog" aria-label="Zamknij">×</button>
+      <h2>Diagnostyka</h2>
+      <p>Przed przekazaniem raportu możesz sprawdzić jego treść.</p>
+      <textarea id="diagnostics-report" readonly aria-label="Raport diagnostyczny" rows="15"></textarea
+      ><button id="diagnostics-copy" class="primary">Skopiuj raport</button>
+    </dialog>
+    <dialog id="profile-dialog">
+      <button class="close" data-close="profile-dialog" aria-label="Zamknij">×</button>
+      <div class="eyebrow">KONTA</div>
+      <h2>Profile TikDesk</h2>
+      <p>
+        Po zmianie profilu aplikacja uruchomi się ponownie. Każdy profil ma oddzielne logowanie, biblioteki i
+        planer.
+      </p>
+      <div id="profile-list" class="record-list"></div>
+      <form id="new-profile">
+        <label>Nazwa profilu<input required maxlength="40" id="profile-name" /></label
+        ><button class="primary">Dodaj profil</button>
+      </form>
+    </dialog>
+    <dialog id="edit-dialog">
+      <button class="close" data-close="edit-dialog" aria-label="Zamknij">×</button>
+      <h2>Edytuj zakładkę</h2>
+      <form id="edit-form">
+        <label>Tytuł<input id="b-title" maxlength="100" required /></label
+        ><label>Kolekcja<input id="b-folder" maxlength="60" list="folders" /></label
+        ><datalist id="folders"></datalist> <label>Tagi<input id="b-tags" maxlength="200" /></label
+        ><label>Notatka<textarea id="b-note" maxlength="1000" rows="4"></textarea></label>
+        <label><input type="checkbox" id="b-favorite" /> Ulubiona</label
+        ><button class="primary">Zapisz zakładkę</button>
+      </form>
+    </dialog>
+    <dialog id="creator-dialog" class="wide">
+      <button class="close" data-close="creator-dialog" aria-label="Zamknij">×</button>
+      <div class="eyebrow">CENTRUM TWÓRCY</div>
+      <h2>Plan publikacji</h2>
+      <div class="button-row">
+        <button id="new-post" class="primary">＋ Nowy wpis</button
+        ><button class="secondary" id="studio">TikTok Studio ↗</button
+        ><button class="secondary" id="all-posts">Wszystkie</button
+        ><button class="secondary" id="templates">Szablony</button>
+      </div>
+      <div class="planner">
+        <section>
+          <div class="month">
+            <button id="prev" aria-label="Poprzedni miesiąc">‹</button><strong id="month"></strong
+            ><button id="next" aria-label="Następny miesiąc">›</button>
+          </div>
+          <div id="calendar"></div>
+          <p>
+            Wybierz dzień, aby zobaczyć jego wpisy. Planer działa lokalnie. Publikację zatwierdzasz w Studio.
+          </p>
+        </section>
+        <section>
+          <strong id="selection"></strong>
+          <div id="posts" class="record-list"></div>
+        </section>
+      </div>
+    </dialog>
+    <dialog id="post-dialog">
+      <button class="close" data-close="post-dialog" aria-label="Zamknij">×</button>
+      <div class="eyebrow">CENTRUM TWÓRCY</div>
+      <h2>Wpis i materiały</h2>
+      <form id="post-form">
+        <label>Tytuł<input id="p-title" maxlength="100" required /></label>
+        <div class="library-toolbar">
+          <label
+            >Status<select id="p-status">
+              <option>Pomysł</option>
+              <option>Gotowe</option>
+              <option>Zaplanowane</option>
+              <option>Opublikowane</option>
+              <option>Szablon</option>
+            </select></label
+          >
+          <label>Termin lokalny<input id="p-date" type="datetime-local" /></label>
+        </div>
+        <label><input id="p-remind" type="checkbox" /> Przypomnij w aktywnym profilu</label>
+        <p>Przy zamkniętym programie przypomnienie pojawi się po uruchomieniu profilu.</p>
+        <button type="button" class="secondary" id="pick-file">Wybierz rolkę…</button>
+        <button type="button" class="secondary" id="detach">Odłącz</button>
+        <p class="path-label" id="p-file"></p>
+        <label>Opis<textarea id="p-caption" rows="5" maxlength="5000"></textarea></label
+        ><label>Hashtagi<input id="p-tags" maxlength="1000" placeholder="#TikTok" /></label>
+        <p id="counter"></p>
+        <button class="primary">Zapisz</button>
+        <button type="button" class="secondary" id="copy-post">Kopiuj opis i tagi</button>
+      </form>
+    </dialog>
+  </body>
 </html>
